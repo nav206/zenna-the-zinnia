@@ -1,5 +1,7 @@
 # Zenna, the Zinnia
 
+Last updated: Dec 3rd, 2026. 
+
 I adopted a real zinnia and named her Zenna. Taking care of her taught me something simple and stubborn: growth is mostly showing up — water, light, patience, and the quiet hope that something will bloom even on gloomy days.
 
 This site is that feeling, turned into a single page.
@@ -11,9 +13,9 @@ This site is that feeling, turned into a single page.
 Two stories share one scroll:
 
 1. **Her story** — a diary of the real plant: how she arrived, how she grew, what tending her looked like week by week.
-2. **Your story** — a little garden you can tend in the browser. Care for a shared Global Zinnia with everyone else, or sign in, name a seedling of your own, and watch it grow.
+2. **Your story** — a little garden you can tend in the browser. Care for a shared Global Zinnia with everyone else, ORRR you can sign in, name a seedling of your own, and watch it grow due to your actions.
 
-I wanted something that felt warm and a little playful — not a dashboard, not a product pitch. Just a place where a plant could teach presence, and visitors could join in.
+I wanted to build something that felt warm and a little playful. Just a place where a plant could teach presence, patience and care, and visitors could join in.
 
 ## How to wander through it
 
