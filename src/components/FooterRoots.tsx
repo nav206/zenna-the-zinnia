@@ -4,11 +4,7 @@ import { fetchRootsStats } from '../lib/api'
 
 const SOURCES = [
   {
-    label: 'Zinnias — Old Farmer’s Almanac',
-    href: 'https://www.almanac.com/plant/zinnias',
-  },
-  {
-    label: 'Story behind the project',
+    label: 'Learn more about the project',
     href: 'https://sidesofnav.pages.dev/projects/zenna-the-zinnia/',
   },
 ] as const
