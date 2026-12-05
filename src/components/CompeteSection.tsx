@@ -1,9 +1,22 @@
 import { motion, useReducedMotion } from 'motion/react'
-import growth from '../data/growth.json'
 import type { ApiPlant, ApiUser } from '../lib/api'
-import type { GrowthDiary } from '../types/growth'
 
-const diary = growth as GrowthDiary
+/** Real-world care clock starts on the encore-bloom week in the diary. */
+const IRL_CARE_START = '2026-10-26'
+
+function daysUnderCareSince(isoDate: string): number {
+  const start = new Date(`${isoDate}T00:00:00`)
+  const now = new Date()
+  const startUtc = Date.UTC(
+    start.getFullYear(),
+    start.getMonth(),
+    start.getDate(),
+  )
+  const nowUtc = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate())
+  const diff = Math.floor((nowUtc - startUtc) / 86_400_000)
+  // Inclusive: Oct 26 counts as day 1 under care.
+  return Math.max(0, diff + 1)
+}
 
 type CompeteSectionProps = {
   user: ApiUser | null
@@ -19,45 +32,29 @@ export function CompeteSection({
   onCompete,
 }: CompeteSectionProps) {
   const reduceMotion = useReducedMotion()
-  const irlCareProxy = diary.stats
-    ? Math.round(
-        diary.stats.sunbathingHours / 4 +
-          diary.stats.waterDrunkMl / 80 +
-          diary.stats.flowers * 12 +
-          diary.stats.buds * 6,
-      )
-    : 0
+  const irlDays = daysUnderCareSince(IRL_CARE_START)
+  const personalCare = personalPlant?.totalCare ?? 0
 
   const rows = [
     {
       id: 'irl',
-      label: 'IRL Zenna',
-      detail: diary.stats
-        ? `${diary.stats.flowers} blooms · ${diary.weeks.at(-1)?.heightCm ?? '—'} cm`
-        : 'Her real-world diary',
-      score: irlCareProxy,
+      label: 'IRL',
+      detail: 'days under my care',
+      score: String(irlDays),
       accent: 'petal' as const,
     },
     {
       id: 'global',
       label: 'Global Zenna',
-      detail: globalPlant
-        ? `${globalPlant.totalCare} care moments from visitors`
-        : 'Loading the shared plot…',
-      score: globalPlant?.totalCare ?? 0,
+      detail: 'total care moments',
+      score: globalPlant ? String(globalPlant.totalCare) : '—',
       accent: 'leaf' as const,
     },
     {
       id: 'you',
-      label: user
-        ? personalPlant?.plantName || `${user.displayName}'s Zenna`
-        : 'Your Zenna',
-      detail: user
-        ? personalPlant
-          ? `${personalPlant.totalCare} care moments on your plot`
-          : 'Your personal plant awaits'
-        : 'Create an account to name and plant your own',
-      score: personalPlant?.totalCare ?? 0,
+      label: 'My Zenna',
+      detail: user ? 'care moments' : 'not signed in yet',
+      score: user ? String(personalCare) : '—',
       accent: 'sun' as const,
     },
   ]

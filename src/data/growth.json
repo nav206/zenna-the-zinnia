@@ -7,11 +7,11 @@
   },
   "stats": {
     "sunbathingHours": 186,
-    "waterDrunkMl": 900,
+    "waterDrunkMl": 960,
     "leavesGrown": 28,
-    "buds": 2,
+    "buds": 3,
     "flowers": 2,
-    "updated": "2026-11-13",
+    "updated": "2026-12-05",
     "notes": "Starter estimates — edit this block when you remeasure."
   },
   "weeks": [
@@ -36,7 +36,7 @@
       "date": "2026-11-13",
       "heightCm": 38,
       "title": "Branching out",
-      "note": "Two fresh side branches and two tight buds waiting in the wings. Holding pattern for the next reveal.",
+      "note": "Two fresh side branches and three tight buds waiting in the wings. Holding pattern for the next reveal.",
       "photo": "illustrations/zenna-week-now.jpg"
     }
   ]
