@@ -29,8 +29,10 @@ const DRIFT_FLOOR = 8
 const TICK_MS = 12000
 const DAY_START_HOUR = 6
 const DAY_END_HOUR = 18
-const LIGHT_DAY_CEILING = 88
-const LIGHT_NIGHT_FLOOR = DRIFT_FLOOR
+/** Passive daylight can warm light up to here — not a full 100. */
+const LIGHT_DAY_CEILING = 90
+/** At night, light settles toward this floor instead of the global drift floor. */
+const LIGHT_NIGHT_FLOOR = 32
 
 const ALL_ACTIONS: CareActionId[] = [
   'water',
@@ -79,7 +81,12 @@ export function isLocalDaytime(date = new Date()) {
 function lightStep(current: number, daytime: boolean) {
   const step = 1 + Math.floor(Math.random() * 2)
   if (daytime) {
+    // Warm toward the day ceiling; never above it from passive drift.
     return clamp(current + step, DRIFT_FLOOR, LIGHT_DAY_CEILING)
+  }
+  // Night: settle down toward the night floor, don't yank upward if already dimmer.
+  if (current <= LIGHT_NIGHT_FLOOR) {
+    return clamp(current, DRIFT_FLOOR, LIGHT_NIGHT_FLOOR)
   }
   return clamp(current - step, LIGHT_NIGHT_FLOOR, 100)
 }
