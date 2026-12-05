@@ -32,8 +32,8 @@ const STAT_ROWS = diary.stats
         value: `${diary.stats.leavesGrown}`,
       },
       {
-        label: 'Buds & flowers',
-        value: `${diary.stats.buds} buds · ${diary.stats.flowers} blooms`,
+        label: 'Flowers',
+        value: `${diary.stats.flowers}`,
       },
     ]
   : []
