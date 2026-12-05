@@ -24,9 +24,22 @@ export const GROWING_AT = 6
 export const MATURE_AT = 12
 
 const DRIFT_FLOOR = 8
+/** Above this, positive care gains shrink so spam feels weaker. */
+const SOFT_CAP = 85
 
 export function clamp(n: number, min = 0, max = 100) {
   return Math.min(max, Math.max(min, n))
+}
+
+/**
+ * Positive mood gains taper once a meter is already high.
+ * Soft costs (negative deltas) stay full strength.
+ */
+export function applyGain(current: number, delta: number): number {
+  if (delta <= 0) return clamp(current + delta)
+  const factor =
+    current >= 95 ? 0.2 : current >= 90 ? 0.35 : current >= SOFT_CAP ? 0.55 : 1
+  return clamp(current + delta * factor)
 }
 
 export function stageFromCare(totalCare: number): GrowthStage {
@@ -71,28 +84,28 @@ export function applyCare(mood: MoodStats, action: CareAction): MoodStats {
   }
   switch (action) {
     case 'water':
-      next.hydration = clamp(mood.hydration + 18)
-      next.joy = clamp(mood.joy + 4)
-      next.light = clamp(mood.light - 2)
+      next.hydration = applyGain(mood.hydration, 18)
+      next.joy = applyGain(mood.joy, 4)
+      next.light = applyGain(mood.light, -2)
       break
     case 'prune':
-      next.neatness = clamp(mood.neatness + 16)
-      next.joy = clamp(mood.joy + 3)
-      next.hydration = clamp(mood.hydration - 3)
+      next.neatness = applyGain(mood.neatness, 16)
+      next.joy = applyGain(mood.joy, 3)
+      next.hydration = applyGain(mood.hydration, -3)
       break
     case 'sunlight':
-      next.light = clamp(mood.light + 18)
-      next.hydration = clamp(mood.hydration - 4)
-      next.joy = clamp(mood.joy + 5)
+      next.light = applyGain(mood.light, 18)
+      next.hydration = applyGain(mood.hydration, -4)
+      next.joy = applyGain(mood.joy, 5)
       break
     case 'sing':
-      next.joy = clamp(mood.joy + 14)
-      next.neatness = clamp(mood.neatness + 2)
+      next.joy = applyGain(mood.joy, 14)
+      next.neatness = applyGain(mood.neatness, 2)
       break
     case 'deadhead':
-      next.neatness = clamp(mood.neatness + 14)
-      next.joy = clamp(mood.joy + 8)
-      next.hydration = clamp(mood.hydration - 2)
+      next.neatness = applyGain(mood.neatness, 14)
+      next.joy = applyGain(mood.joy, 8)
+      next.hydration = applyGain(mood.hydration, -2)
       break
   }
   return next
